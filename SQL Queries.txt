@@ -1,0 +1,29 @@
+SELECT * FROM public.clienti WHERE nome='Mario';
+
+SELECT nome, cognome FROM public.clienti WHERE anno_di_nascita=1982;
+
+SELECT COUNT(*) FROM fatture WHERE iva=20;
+
+SELECT * FROM public.prodotti WHERE (in_produzione OR in_commercio)=true 
+AND EXTRACT(YEAR FROM data_attivazione)=2017;
+
+SELECT * FROM public.fatture JOIN public.clienti 
+ON public.fatture.numero_cliente = public.clienti.numero_cliente
+WHERE importo<1000;
+
+SELECT public.fatture.*, public.fornitori.denominazione 
+FROM public.fatture 
+JOIN public.fornitori
+ON public.fatture.numero_fornitore = public.fornitori.numero_fornitore;
+
+
+SELECT EXTRACT(YEAR FROM data_fattura), COUNT(*) 
+FROM fatture 
+WHERE iva=20
+GROUP BY EXTRACT(YEAR FROM data_fattura);
+
+SELECT EXTRACT(YEAR FROM data_fattura) AS anno 
+FROM public.fatture 
+WHERE tipologia='Vendita'
+GROUP BY EXTRACT(YEAR FROM data_fattura)
+HAVING COUNT(*)>=2;
